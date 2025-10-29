@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #fff;
+      margin: 0;
+      padding: 40px;
+      background-color: green;
+    }
+    img {
+      width: 400px;
+      height: 50vh;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .controls {
+      margin-top: 10px;
+    }
+    button {
+      background: black;
+      color: #fff;
+      border: none;
+      padding: 10px 20px 10px 20px;
+      margin: 10px;
+      font-size: 20px;
+      border-radius: 100px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="slide" src="" alt="Image Slide">
+
+  <div class="controls">
+    <button onclick="prevImage()">Previous</button>
+    <button onclick="nextImage()">Next</button>
+  </div>
+
+  <script>
+    // Step 1: Array of image URLs
+    const images = [
+      "https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABZlR-wnRbc0NA6818LE8KKlXiVGf30ecr2uVS5JHzQ3aWc6QNqJkR_RHmGyImlODpzhNuxx4f0q2SW8SXhvqgR1zU46xHLTVMgHmc2vqOVZHvKAHjROALIueuxh8DDGM-cHiQQ.jpg?r=2a5",
+      "https://occ-0-1692-299.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABekjxdRnoXoILEg4xCYhsHxHT81UDN0pISyEgqRMVnL3uMarm76KpGqgIRchyswDtCWikUaX0_NN9DIh0EG2EL5jn202aQj1IbQwmIocTZvdJLgmmsXH5g69EITNgggjxiOOHzREQUoZDZGQ2NTpOyNGYhiWG9xNAFKp5FI9hJaS2ifAMf_4Q88gWacNqz7rpz0fFJN26A.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjzEw7hhuEXEDkhZjsLMk9zPRdvXdr_wxKDA&s",
+      "https://occ-0-1685-299.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABT0-lTLUHp4-bKgfjhsP7QefFXS9-aHRsBnbWHDduokutbOMT9ruvtWNLSQVkFbgzUD3raY2e8MDMz9iKf_3SyUSJX68_U6yv6XDCAPXV271NUKshGXL3Haer7jqTMzDRe7KoFZoYaAStneYO3YIjU51dPKyIhaJ09YZ4AEkbjtCvg.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLHvrAKlbKS3SAUDtB06vMtf6c5iuspjBrnA&s"
+    ];
+
+    let currentIndex = 0;
+
+    const slide = document.getElementById("slide");
+
+    function showImage(index) {
+      slide.src = images[index];
+    }
+
+    showImage(currentIndex);
+    function nextImage() {
+      currentIndex++;
+      if (currentIndex >= images.length) {
+        currentIndex = 0; 
+      }
+      showImage(currentIndex);
+    }
+    function prevImage() {
+      currentIndex--;
+      if (currentIndex < 0) {
+        currentIndex = images.length - 1; 
+      }
+      showImage(currentIndex);
+    }
+  </script>
+</body>
+</html>

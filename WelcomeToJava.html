@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="introduction.css"> -->
+</head>
+<body>
+    <div class="newDiv" id="newDiv"></div>
+    <h1 id="showName">Welcome to Js</h1>
+    <h1 id="Oladeji"></h1>
+</body>
+</html>
+<!-- <script src="introduction.js"></script> -->
+<script>
+    const showName = document.getElementById('showName')
+    showName.style.color = 'black'
+    showName.style.textAlign = 'center'
+    // tag with opening and closing tags have an attribute called innerHTML
+    
+    const Oladeji = document.getElementById('Oladeji')
+    Oladeji.style.color = 'red'
+    Oladeji.style.textAlign = 'center'
+    Oladeji.innerHTML = 'I am a software engineer'
+
+    let userName = 'santa'
+
+    let welcome= 'Welcome to javascript'
+    showName.innerHTML = welcome
+    console.log(welcome);
+    console.log('Welcome to javascript');
+
+    let laycon= 'I am a good boy'
+    console.log(laycon);
+    console.log('I am a good boy');
+    
+    let divFromDOM = document.getElementById('newDiv')
+    console.log(divFromDOM);
+    divFromDOM.style.width = '100PX'
+    divFromDOM.style.height = '100PX'
+    divFromDOM.style.backgroundColor = 'Red'
+    console.log();
+
+    // var let const
+    var thisClass = 'Javascript'
+    console.log(thisClass);
+
+    thisClass = 'Next js'
+
+    let myName = 'Oladeji'
+    console.log(myName);
+
+    const PI = 3.14
+
+    let currentClass = 'Javascript'
+    console.log(currentClass);
+
+    currentClass = 'react'
+
+    
+    
+    
+    
+</script>

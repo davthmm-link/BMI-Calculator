@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text">
+    <button>Click Me</button>
+    
+</body>
+</html>
+
+
+<script>
+    // Create one input and one button
+    // Create a function for the button
+    // Grab the value of the input in the function
+    // Create an empty array outside the function
+    // Push the value of the input into the empty array inside the function
+    // Log the array inside the fucntion
+
+
+
+    // POP SHIFT PUSH UNSHIFT INCLUDES
+    // CONCAT SPLICE SORT 
+    // REVERSE
+
+let myString ='Javascript'
+
+console.log(myString.includes('Java'));
+
+let arrMeth = ['Evans', 'Ay', 'Jide', 'Mercy', 'Mercy', 'MercyWithTheCap']
+console.log(arrMeth.includes('MercyWithTheCap'));
+
+//SLICE 
+console.log(myString.slice(4));
+
+let numArr = [1, 2, 3, 4, 5, 6, 7]
+let slicedArr = numArr.slice(0, 4)
+
+//Concat
+let fullName = 'Evans'
+let anotherName ='Ayomide'
+
+let joinedName = fullName.concat(" ", anotherName)
+console.log(joinedName);
+
+let numbers1 = [1, 2, 3, 4]
+let numbers2 = [5, 6, 7, 8]
+
+
+// numbers1[0] = 10
+let joinedNumbers = numbers1.concat(numbers2)
+console.log(joinedNumbers);
+
+//SORT modifies your original arrays
+let letterArr = ['Evans', 'Ay', 'Jide', 'Mercy', 'MercyWithTheCap', 'Oba', 'Matthew', 'Fredrerick', 'Tokunbo' ]
+letterArr.sort()
+console.log(letterArr);
+
+let newNumber =[9, 3, 4, 5, 2, 4, 7, 9, 3, 1]
+newNumber.sort((a, b) => a - b) 
+console.log(newNumber);
+
+//Reverse
+let anotherNumber = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+anotherNumber.reverse()
+console.log(anotherNumber);
+newNumber.sort((a, b) => a + b)
+
+//PUSH adds an element to the back of an array
+let sqiCourses = ['Javascript', 'Python', 'Graphics', 'React JS', 'Flutter']
+sqiCourses.push('Django', 'React Native')
+console.log(sqiCourses);
+
+//POP delets an element at the back of my array
+let numberArr = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+numberArr.pop()
+console.log(numberArr);
+
+//UNSHIFT adds an element to the front of my array
+let anotherNum = [2, 3, 4, 5, 6]
+anotherNum.unshift(1)
+console.log(anotherNum);
+
+//Shift removes an item at the front of my array
+anotherNum.unshift()
+console.log(anotherNum);
+
+//SPLICE
+let latestNum = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+latestNum.splice(1, 1, 20)
+//latestNum[1] = 20
+console.log(latestNum);
+
+//Join
+let sentence = 'Javascript is so amazing'
+console.log(sentence.split(' '));
+
+let niceArr = [1, 2, 3, 4, 5, 6, 7, 8]
+console.log(eval(niceArr.join('*')));
+
+
+let empArr = []
+function check(){
+    console.log('button clicked');
+    let inputNum = document.getElementById('input').value
+    console.log(inputNum)
+    
+    myNumber.push(inputNum)
+    console.log(myNumber);
+}
+
+</script>

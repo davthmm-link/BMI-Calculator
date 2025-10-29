@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="userFullName"></h1>
+    <input type="text" id="userInput">
+    <button onclick="checkUserInput">Check User Input</button>
+</body>
+<script>
+
+    function checkUserInput(){
+    let userIput = document.getElementById('userInput')
+    console.log(userInput);
+    let userFullName = document.getElementById('userFullName')
+    userFullName.innerHTML = userInput.value
+    }
+    
+    
+    //String Methods
+    let aSentence = 'this class is going to be so much fun, dey with me'
+
+    //Length gives you back a number
+    let myString = 'Javascript  '
+    let trimmedText =myString.trim()
+    console.log(myString.length);
+
+    //accessing last character in a string
+    console.log(myString[0]);
+    console.log(myString[myString.length - 1]);
+
+    //Includes gives you back a boolen
+    let incString = 'Todays Class'
+    console.log(incString.includes('shit'));
+
+    //Shit
+
+    //toLowerCase
+    let userText = 'fUck sHit hEll'
+    console.log(userText.toLowerCase().includes('shit'));
+
+    //toUpperCase
+    console.log(userText.toUpperCase().includes('SHIT'));
+
+    //replace
+    let hashedOutText
+    console.log(userText.toLowerCase().replaceAll("shit", "s**t"))
+
+    //Concatination
+    let FirstName = 'adedeji'
+    let replceFirstName = FirstName.replace(FirstName[0], FirstName[0].toUpperCase())
+    console.log(replceFirstName);
+    let LastName = 'adedotun'
+    let replcedLastName = LastName.replace(LastName[0], LastName[0].toUpperCase())
+    console.log(replcedLastName);
+    
+
+    let fullName = replceFirstName.concat(" ", replcedLastName)
+    console.log(fullName);
+
+    console.log('FirstName' + 'LastName');
+    
+
+    //Declare a variable firstName and Lastname
+    //Using concatination add the two names together
+    //Display the name on the webpage, in title case
+
+
+    //trim to remove all white space in front or at the back of a string 
+    let newMessage = "         How far my guy      "
+    let trimMessage = newMessage.trim()
+    console.log(newMessage);
+    console.log(trimMessage);
+
+    //Slice
+    let sliceExample = 'Did you guys eat before coming'
+    let sliceText = sliceExample.slice(4)
+    console.log(sliceText);
+
+    //Split
+    let splitExample = 'Hello Guys? Are you feeling good today'
+    let splittedText = splitExample.split("")
+    console.log(splittedText);
+
+    //Interpolation
+    let firstName2 = 'Adedeji'
+
+    let sentece = 'My name is ${firstName2}, and i teach ${course}'
+
+    
+</script>
+</html>
