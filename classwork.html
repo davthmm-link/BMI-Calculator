@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+     <button onclick="changeColor()">Change Background Color</button>
+
+</body>
+
+</html>
+<script>
+    function add(a, b) {
+        return a + b;
+    }
+    console.log(add(2, 5));
+
+    // function reverseStr(params) {
+    //  let turnToArr = params.split('')
+    //  console.log(turnToArr);
+    //  let reverseStrArr = 
+     
+// }
+
+
+//     function largest(arr) {
+//     let arr = [2,8, 4]
+//   return Math.max(arr);
+// }
+//     return params.split('').reverse().join('')
+
+
+// console.log();
+
+
+// function random (randomRGB) {
+//     let = randomRGB(255, 123, 67)
+// }
+
+    function changeColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function Check(params) {
+    let check = params;
+    let change = check.split('').reverse().join('');
+    if (params.toLowerCase() === change.toLowerCase()) {
+        alert('This is a palindrone');
+    } else {
+        alert('Change your params');
+    }
+    console.log(change);
+}
+Check("deji");
+
+  </script>
+</body>
+</html>
+
+level 1 
+excersice 13
+functions
+
+
+
+</script>

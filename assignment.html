@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p>BMI Calculator</p>
+
+  <span>Weight (kg):</span>
+  <input type="number" id="weight" placeholder="Enter weight"><br><br>
+
+  <span>Height (m):</span>
+  <input type="number" id="height" placeholder="Enter height"><br><br>
+
+  <button onclick="calculateBMI()">Calculate BMI</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculateBMI() {
+      let weight = parseFloat(document.getElementById("weight").value);
+      let height = parseFloat(document.getElementById("height").value);
+
+      if (isNaN(weight) || isNaN(height) || height <= 0) {
+        document.getElementById("result").innerText = "Please enter valid numbers";
+        return;
+      }
+
+      let bmi = weight / (height * height);
+
+      // Using nested ternary operator
+      let category = bmi < 18.5
+        ? "Underweight"
+        : bmi <= 24.9
+        ? "Normal weight"
+        : bmi <= 29.9
+        ? "Overweight"
+        : "Obese";
+
+      document.getElementById("result").innerText =
+        `Your BMI is ${bmi.toFixed(2)} — You are ${category}.`;
+    }
+  </script>
+</body>
+</html>
