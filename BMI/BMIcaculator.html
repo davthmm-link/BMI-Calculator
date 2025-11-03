@@ -29,15 +29,7 @@
       }
 
       let bmi = weight / (height * height);
-
-      // Using nested ternary operator
-      let category = bmi < 18.5
-        ? "Underweight"
-        : bmi <= 24.9
-        ? "Normal weight"
-        : bmi <= 29.9
-        ? "Overweight"
-        : "Obese";
+      let category = bmi < 18.5 ? "Underweight" : bmi <= 24.9 ? "Normal weight" : bmi <= 29.9 ? "Overweight" : "Obese";
 
       document.getElementById("result").innerText =
         `Your BMI is ${bmi.toFixed(2)} — You are ${category}.`;

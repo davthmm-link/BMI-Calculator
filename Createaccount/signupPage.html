@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"/>
+  <title>Create Account</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6c63ff, #42a5f5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px;
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 18px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #6c63ff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(108, 99, 255, 0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #6c63ff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #574bff;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    table {
+        margin: auto;
+      }
+      th {
+        border: 2px solid black;
+        padding: 5px 9px;
+        text-align: center;
+        font-size: 15px;
+      }
+      td {
+        text-align: center;
+        padding: 5px 9px;
+        border: 1px solid black;
+        font-size: 13px;
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <input type="text" id="username" placeholder="Enter username" />
+    <input type="email" id="email" placeholder="Enter email" />
+    <input type="password" id="password" placeholder="Enter password" />
+    <input type="password" id="confPassword" placeholder="Confirm password" />
+    <button onclick="createAccount()">Create Account</button>
+
+    <h2 class="text-primary text-center fw-bold mt-3">Local Storage</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>S/N</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Password</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+
+  <script>
+    function createAccount() {
+      let username = document.getElementById("username").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let confPassword = document.getElementById("confPassword").value.trim();
+    
+
+      if (!username || !email || !password || !confPassword) {
+        alert ('All fields are mandatory')
+        message.textContent = "All fields are required!";
+        return;
+      }
+
+      if (password.length < 6) {
+        message.textContent = "Password must be at least 6 characters.";
+        return;
+        
+      }
+
+      if (password !== confPassword) {
+        message.textContent = "Passwords do not match!";
+        return;
+      }
+
+    }
+
+  </script>
+</body>
+</html>

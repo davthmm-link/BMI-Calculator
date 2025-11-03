@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="username"> <br>
+    <input type="text" id="email"> <br>
+    <input type="text" id="password"> <br>
+    <input type="text" id="confPassword"> <br>
+    <button onclick="createAccount()">Create An Account</button>
+</body>
+</html>
+<script>
+
+    function createAccount() {
+    let username =  document.getElementById('username')
+    let email = document.getElementById('email')
+    let password = document.getElementById('password')
+    let confPassword = document.getElementById('confPassword')
+        console.log(username, email, password, confPassword);
+        console.log(username.value, email.value, password.value);
+        
+        
+    }
+
+
+
+
+    let arr = ['Laide', 'Emma', 'Justin']
+    let user = {
+        name: "Emmanuel",
+        gender: "Male",
+        isMarried: true,
+        skills: ['HTML', 'CSS', 'Javavscript', 'Boostrap'],
+        age: 100,
+        "9mobile": 5000,
+        school: {
+        department: [
+            {
+                WebDev: ['HTML', 'CSS', 'Javascript']
+            }
+        ]
+    },
+    getFullName: function() {
+        return `My name is ${this.name} and i have these skills ${this.skills.slice(0, this.skills)}`
+        
+    } 
+}
+
+    console.log(user);
+    console.log(user.getFullName());
+    console.log(user.skills[2]);
+    console.log(user.school.department[0].WebDev[2])
+    console.log(user.name);
+    console.log(user['name']);
+    console.log(user.isMarried);
+    console.log('9mobile');
+
+
+newArr.push(7)
+newArr[1] = 20
+
+// let newUser = {
+//     username: 'Anu',
+//     gender: 'Male',
+//     isMarried: 
+// }
+
+</script>
