@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Search</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f9fbe7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 50px 20px;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    #searchValue {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px 15px;
+      border: 2px solid #2196f3;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    #previewProducts {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 500px;
+      display: grid;
+      gap: 15px;
+    }
+    .product {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-weight: 500;
+      color: #444;
+    }
+    .product:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    .no-results {
+      text-align: center;
+      color: #d32f2f;
+      font-weight: 600;
+      background: #fff3f3;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Search Products</h1>
+  <input type="text" id="searchValue" placeholder="Type to search..." oninput="search()" />
+
+  <div id="previewProducts"></div>
+
+  <script>
+    const productsDiv = document.getElementById("previewProducts");
+    const productsArr = ["rice", "beans", "garri", "efo", "yam", "bread", "milk", "sugar"];
+
+    function displayProducts() {
+      productsDiv.innerHTML = "";
+      productsArr.forEach((product) => {
+        productsDiv.innerHTML += `<div class="product">${product}</div>`;
+      });
+    }
+
+    function search() {
+      const searchValue = document
+        .getElementById("searchValue")
+        .value.trim()
+        .toLowerCase()
+        .replaceAll(" ", "");
+
+      const filteredProducts = productsArr.filter((product) =>
+        product.toLowerCase().includes(searchValue)
+      );
+
+      productsDiv.innerHTML = "";
+
+      if (filteredProducts.length === 0) {
+        productsDiv.innerHTML = `<div class="no-results">No Products Found</div>`;
+      } else {
+        filteredProducts.forEach((product) => {
+          productsDiv.innerHTML += `<div class="product">${product}</div>`;
+        });
+      }
+    }
+
+    // Show all products initially
+    displayProducts();
+  </script>
+</body>
+</html>

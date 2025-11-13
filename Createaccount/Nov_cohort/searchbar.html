@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="searchValue" oninput="search()">
+
+    <div id="previewProducts">
+
+    </div>
+    
+</body>
+</html>
+
+<script>
+    let productsDiv = document.getElementById('previewProducts')
+    let productsArr = ['rice', 'beans', 'garri', 'efo']
+    
+
+    function displayProducts(params) {
+        productsArr.forEach((product, index, arr) =>{
+            productsDiv.innerHTML += `<p> ${product}</p>`
+        }) 
+    }
+
+
+    displayProducts()
+
+
+    function search(params) {
+        
+        let searchValue = document.getElementById('searchValue').value.trim().replaceAll(' ','')
+        // let isEmpty = true 
+
+        let filteredProducts = productsArr.filter((product, i, arr) => {
+            return product.includes(searchValue)
+        })
+        productsDiv.innerHTML =''
+        if(filteredProducts.length === 0){
+            productsDiv.innerHTML = '<p>No Products Found</p>'
+        } else {
+            filteredProducts.forEach((product, index, arr)  => {
+                productsDiv.innerHTML += `<p> ${product}</p>`
+            })
+        }
+    }
+</script>

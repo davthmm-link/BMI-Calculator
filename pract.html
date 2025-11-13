@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <label for="provider">Provider</label>
+        <select name="" id="selectProvider">
+            <option value="">choose</option>
+            <option value="">MTN</option>
+            <option value="">GLO</option>
+            <option value="">9MOBILE</option>
+            <option value="">Airttel</option>
+    </select>
+    </div>
+    <br>
+    <div>
+        <label for="amount">Amount</label>
+        <select name="" id="select">
+            <option value="">choose Amount </option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
+            <option value="1000">1000</option>
+    </select>
+    </div>
+    <br>
+    <button onclick="generatePin()">Generate Pin</button>
+
+    <p>pin : <span id="forPin"> </span></p>
+
+    <div>
+        <input type="text" value="*311*pin#" placeholder="load card" id="card">
+        <button onclick="loadCard()">load Card</button>
+    </div>
+
+    <table>
+        <thead>
+            <th>S/N</th>
+            <th>Provider</th>
+            <th>Amount</th>
+            <th>isLoaded</th>
+        </thead>
+    </table>
+</body>
+</html>
+<script>
+    let dataBase = []
+    let selectProvider = document.getElementById('selectProvider')
+    let selectAmount = document.getElementById('select')
+    let result = document.getElementById('forPin')
+    let card = document.getElementById('card')
+
+    function generatePin(){
+        if(selectProvider.value === "" || selectAmount.value === ""){
+            alert('All fields are mandatory')
+        }
+        else{
+            let pin = ''
+            for (let index = 0; index < 12; index++) {
+                pin = pin + Math.floor(Math.random() * 10)
+            }
+
+            console.log(pin, pin.length);
+            result.innerHTML = pin
+            
+            let cardObj = {
+                provider : selectProvider.value,
+                amount : selectAmount.value,
+                pin : pin,
+                isUsed : false
+            }
+
+            dataBase.push(cardObj)
+            console.log(dataBase);
+
+            for
+            
+        }
+    }
+</script>

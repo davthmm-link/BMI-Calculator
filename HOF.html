@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script>
+    //forEach, map, find, findIndex, filter, every, some, reduce
+
+
+    //forEach,
+    let arr = [2, 3, 4, 5, 6, 7]
+
+    arr.forEach(function (num, index , arr) {
+        console.log(num, index, arr);
+        // return 400
+    }) ////returns undefine
+
+
+    //map returns an array - you can use this to build out another array
+   console.log(arr.map(function(num, index, arr){
+        console.log(num);
+        return num * 2
+   })); /// 
+
+    //find returns a member of the array we are looping through or undefind if we dont find anything
+    let fruits = ['watermelon', 'orange', 'cherry', 'grape']
+
+   let foundFruit = (fruits.find(function(fruit, index, arr){
+        return fruit.length < 2
+   }));
+   console.log(fruits);
+
+   //findIndex - same as find in some way, just that it returns the index of the found item or -1 if not found
+   let foundFruitIndex = fruits.foundFruit(function(fruits, index, arr) {
+    return fruit === 'orange'
+   });
+
+   console.log(foundFruitIndex);
+
+   //fliter
+
+   let filteredFruits = fruits.fliter(function(fruit, i, arr) {
+    return fruit.length === 20
+   });
+
+   console.log(filteredFruits);
+
+   //some
+   let isAtLeastOneFruitANumber = fruits.some(function (fruit, i, arr) {
+    return typeof fruit === 'number'
+   })
+
+   console.log(isAtLeastOneFruitANumber);
+
+   //every
+   let evenNumbers = [2, 4, 6, 8, 10, 12, 14]
+
+   let isEveryMemberofArrEven = evenNumbers.every(function (num, i, arr){
+    return num % 2 == 0
+   }) 
+   
+   
+console.log(isEveryMemberofArrEven);
+
+
+//Reduce
+
+let values = [2,3,4,5,6,7,78]
+
+let sum = 0
+for (let index = 0; index < values.length; index++) {
+    sum = sum + values [index]
+}
+console.log(sum);
+
+values.reduce((a, b) => {
+    return a + b
+}, 2)
+
+
+let sentence = ['i', 'am', 'a', 'boy']
+
+let finalSentence = sentrnce.reduce((a, b, i, arr) => {
+    return 'a' + `${b}`
+} , 'i am a')
+
+console.log(finalSentence.length, finalSentence);
+
+
+
+
+
+
+
+</script>
